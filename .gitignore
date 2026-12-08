@@ -11,3 +11,6 @@
 .env
 .env.*
 kubeconfig*
+*.retry
+.vault*
+*deploy_key*

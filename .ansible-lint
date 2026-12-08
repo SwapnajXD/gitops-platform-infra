@@ -1,0 +1,3 @@
+# The role's public variable names are fixed by the documented playbook interface.
+skip_list:
+  - var-naming[no-role-prefix]

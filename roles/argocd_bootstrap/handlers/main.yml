@@ -1,0 +1,5 @@
+---
+- name: Restart Argo CD server
+  ansible.builtin.command:
+    argv: [k3s, kubectl, rollout, restart, deployment/argocd-server, -n, "{{ argocd_namespace }}"]
+  changed_when: true

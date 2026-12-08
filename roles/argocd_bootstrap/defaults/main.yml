@@ -1,0 +1,36 @@
+---
+argocd_version: ""
+argocd_namespace: argocd
+argocd_manifest_url: "https://raw.githubusercontent.com/argoproj/argo-cd/{{ argocd_version }}/manifests/install.yaml"
+argocd_repo_url: "git@github.com:SwapnajXD/gitops-platform-config.git"
+argocd_repo_name: gitops-platform-config
+argocd_deploy_key_path: ""
+argocd_node_ready_retries: 30
+argocd_node_ready_delay: 10
+argocd_deployment_retries: 30
+argocd_deployment_delay: 10
+argocd_resource_settings:
+  argocd-server:
+    kind: deployment
+    requests: {cpu: 50m, memory: 96Mi}
+    limits: {cpu: 500m, memory: 384Mi}
+  argocd-repo-server:
+    kind: deployment
+    requests: {cpu: 50m, memory: 128Mi}
+    limits: {cpu: 500m, memory: 512Mi}
+  argocd-application-controller:
+    kind: statefulset
+    requests: {cpu: 100m, memory: 128Mi}
+    limits: {cpu: 1000m, memory: 512Mi}
+  argocd-redis:
+    kind: deployment
+    requests: {cpu: 25m, memory: 32Mi}
+    limits: {cpu: 250m, memory: 128Mi}
+  argocd-applicationset-controller:
+    kind: deployment
+    requests: {cpu: 25m, memory: 48Mi}
+    limits: {cpu: 250m, memory: 256Mi}
+  argocd-notifications-controller:
+    kind: deployment
+    requests: {cpu: 25m, memory: 38Mi}
+    limits: {cpu: 250m, memory: 192Mi}

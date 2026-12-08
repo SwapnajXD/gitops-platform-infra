@@ -1,0 +1,7 @@
+---
+- name: Bootstrap Argo CD on the existing K3s host
+  hosts: k3s
+  become: true
+  gather_facts: false
+  roles:
+    - argocd_bootstrap
